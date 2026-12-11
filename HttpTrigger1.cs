@@ -38,7 +38,7 @@ var request = JsonSerializer.Deserialize<VatRequest>(body,
 
             await badResponse.WriteAsJsonAsync(new
             {
-                Error = "Price must be greater than zero"
+                Error = "Price must be greater than,,,,, zero"
             });
 
             return badResponse;
