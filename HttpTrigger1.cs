@@ -38,15 +38,15 @@ var request = JsonSerializer.Deserialize<VatRequest>(body,
 
             await badResponse.WriteAsJsonAsync(new
             {
-                Error = "Price must be greater than,,,,, zero"
+                Error = "Pris måste inte vara 0"
             });
 
             return badResponse;
         }
 
-        decimal vat = request.Price * 0.25m;
+        decimal moms = request.Price * 0.25m;
 
-        decimal total = request.Price + vat;
+        decimal total = request.Price + moms;
 
         var response =
             req.CreateResponse(HttpStatusCode.OK);
@@ -54,7 +54,7 @@ var request = JsonSerializer.Deserialize<VatRequest>(body,
         await response.WriteAsJsonAsync(new
         {
             PriceExVat = request.Price,
-            Vat = vat,
+            Vat = moms,
             PriceIncVat = total
         });
 
